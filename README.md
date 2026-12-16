@@ -33,7 +33,7 @@ Todas funcionam no navegador, sem cadastro e sem envio de arquivos a servidor:
 
 - **Notas fiscais:** DANFE em PDF pelo XML da NF-e e leitor de XML em lote com exportação para Excel;
 - **Cadastros:** validador de CNPJ numérico e alfanumérico;
-- **Planilhas:** comparador de planilhas e gerador de INSERT para SQL Server, MySQL e PostgreSQL;
+- **Planilhas:** comparador de planilhas;
 - **PDF:** juntar, escolher páginas e dividir por tamanho em MB.
 
 A lógica fica em `js/utilitarios.js` e `js/danfe.js`. Os arquivos em `assets/exemplos` têm dados fictícios. Para testar localmente, rode `python -m http.server` na pasta do projeto e abra `http://localhost:8000`.

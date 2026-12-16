@@ -353,7 +353,7 @@ strong { color: var(--ink); font-weight: 700; }
 .contact-form-card { padding: clamp(28px, 5vw, 54px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
 .contact-form-head { margin-bottom: 34px; }
 .contact-form-head > span { color: var(--accent); font-size: 0.72rem; letter-spacing: 0.11em; }
-.contact-form-head h2 { margin: 10px 0 7px; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.045em; }
+.contact-form-head h2 { margin: 10px 0 12px; line-height: 1.12; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.045em; }
 .contact-form-head p { color: var(--muted); font-size: 0.92rem; }
 .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form-group { margin-bottom: 18px; }
@@ -700,3 +700,89 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 .project-card .text-link { margin-top: 18px; }
 .profile-intro strong { font-size: 1.2rem; }
 @media (max-width: 1020px) { .service-split { grid-template-columns: 1fr; } }
+
+/* Vitrine: abertura e projetos */
+.btn-primary i, .btn-light i { font-size: 1.25em; }
+.btn-light { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border-radius: 12px; background: #fff; color: #10141d; font-size: 0.95rem; font-weight: 800; transition: transform var(--ease), box-shadow var(--ease); }
+.btn-light i { color: #0b7d3e; }
+.btn-light:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(5, 12, 30, 0.3); }
+.hero-commercial::after { content: ''; position: absolute; top: -10%; right: -12%; width: min(900px, 80vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, transparent), transparent 64%); pointer-events: none; }
+.hero-commercial .container { position: relative; z-index: 1; }
+.hero-stage { position: relative; padding: 26px 0 54px 64px; }
+.hero-stage .product-frame { border-color: rgba(255,255,255,0.16); box-shadow: 0 36px 80px rgba(13, 22, 48, 0.36); }
+.stage-phone { position: absolute; left: 0; bottom: 0; width: 34%; max-width: 190px; height: auto; filter: drop-shadow(0 24px 34px rgba(8, 14, 32, 0.42)); animation: stage-float 7s ease-in-out infinite; }
+.stage-chip { position: absolute; display: inline-flex; align-items: center; gap: 9px; padding: 11px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); font-size: 0.86rem; font-weight: 700; white-space: nowrap; animation: stage-float 8s ease-in-out infinite reverse; }
+.stage-chip i { color: var(--success); font-size: 1.05rem; }
+.stage-chip-a { top: -22px; right: 22px; }
+.stage-chip-b { right: 0; bottom: 26px; }
+@keyframes stage-float { 50% { transform: translateY(-9px); } }
+.evidence-numbers strong { color: var(--accent); font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.1; letter-spacing: -0.05em; }
+.evidence-numbers span { margin-top: 6px; font-family: var(--body); font-size: 0.92rem; font-weight: 600; }
+.showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.showcase-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.showcase-card.fade-up { transition: opacity 0.62s ease, transform 0.35s ease, border-color var(--ease), box-shadow var(--ease); }
+.showcase-card.visible:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--shadow-lg); }
+.showcase-visual { position: relative; height: 350px; overflow: hidden; background: radial-gradient(circle at 70% 10%, #3565f0, transparent 58%), linear-gradient(150deg, #1c3580, #111a31 72%); }
+.showcase-visual img { position: absolute; top: 34px; left: 50%; width: 226px; max-width: none; height: auto; transform: translateX(-50%); filter: drop-shadow(0 20px 30px rgba(4, 9, 24, 0.5)); transition: top 0.4s ease; }
+.showcase-card:hover .showcase-visual img, .project-card-shot:hover .showcase-visual img { top: 22px; }
+.showcase-copy { padding: 26px 28px 30px; }
+.showcase-copy .mono { color: var(--accent); font-size: 0.75rem; letter-spacing: 0.08em; }
+.showcase-copy h3 { margin: 10px 0 8px; font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.035em; }
+.showcase-copy p { color: var(--muted); font-size: 0.95rem; }
+.showcase-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 0.65fr; align-items: center; }
+.showcase-wide .showcase-visual { height: 100%; padding: 40px; }
+.showcase-wide .showcase-visual img, .data-shot img, .showcase-card.showcase-wide:hover .showcase-visual img { position: static; width: 100%; height: auto; transform: none; }
+.showcase-wide .showcase-copy { padding: 36px; }
+.showcase-wide h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.showcase-note { margin-top: 18px; color: var(--muted); font-size: 0.88rem; }
+.project-card-shot { overflow: hidden; }
+.project-card-shot .showcase-visual { flex: none; margin: -30px -30px 28px; height: 330px; }
+.project-card-shot .project-card-top { margin-bottom: 24px; }
+.data-shot { height: auto; margin-bottom: 18px; padding: clamp(18px, 4vw, 48px); border-radius: var(--radius-lg); }
+.data-shot img { max-width: 860px; margin: 0 auto; }
+.closing-cta.closing-bold { position: relative; overflow: hidden; border-color: transparent; background: radial-gradient(circle at 92% 0%, #4a78ff, transparent 46%), linear-gradient(130deg, #2859e8, #173ba7 78%); color: #fff; box-shadow: 0 30px 70px rgba(23, 59, 167, 0.32); }
+.closing-bold h2, .closing-cta.closing-bold > div:first-child > span { color: #fff; }
+.closing-bold .closing-copy { color: #e4ebff; }
+.closing-bold .btn-ghost { min-height: 50px; border-color: rgba(255,255,255,0.6); color: #fff; }
+.closing-bold .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.12); color: #fff; }
+.site-stage { max-width: 900px; margin: 0 auto 56px; }
+.stage-phone-shot { width: 25%; overflow: hidden; border: 6px solid #0a0f1a; border-radius: 28px; background: #0a0f1a; }
+.stage-phone-shot img { width: 100%; height: auto; border-radius: 22px; }
+.site-stage .product-frame img { aspect-ratio: auto; }
+.contact-whats strong { font-size: 1rem; }
+.contact-channel-list > a.contact-whats > span { border-color: #0f7f45; background: #0f7f45; color: #fff; font-size: 1.3rem; }
+
+/* WhatsApp fixo */
+.whats-float { position: fixed; right: 24px; bottom: 24px; z-index: 650; min-height: 54px; display: inline-flex; align-items: center; gap: 10px; padding: 0 20px 0 17px; border-radius: 999px; background: #0f7f45; color: #fff; font-size: 0.95rem; font-weight: 800; box-shadow: 0 14px 34px rgba(8, 60, 33, 0.36); transition: transform var(--ease), background var(--ease); }
+.whats-float i { font-size: 1.65rem; }
+.whats-float:hover { transform: translateY(-3px); background: #0b6a39; }
+.top-btn { right: 29px; bottom: 92px; }
+@media (max-width: 1020px) {
+  .hero-stage { max-width: 680px; }
+  .showcase-grid { grid-template-columns: repeat(2, 1fr); }
+  .showcase-grid > :nth-child(3) { grid-column: 1 / -1; }
+  .showcase-wide { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .showcase-grid { grid-template-columns: 1fr; }
+  .showcase-wide .showcase-visual { padding: 22px; }
+  .showcase-visual { height: 320px; }
+  .showcase-wide .showcase-visual, .data-shot { height: auto; }
+  .showcase-copy, .showcase-wide .showcase-copy { padding: 22px; }
+  .whats-float { right: 16px; bottom: 16px; width: 56px; min-height: 56px; justify-content: center; padding: 0; }
+  .whats-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .whats-float i { font-size: 1.9rem; }
+  .top-btn { right: 22px; bottom: 84px; }
+  footer { padding-bottom: 56px; }
+}
+@media (max-width: 520px) {
+  .btn-light { width: 100%; }
+  .hero-stage { padding: 30px 0 46px 34px; }
+  .stage-phone { width: 36%; }
+  .stage-phone-shot { width: 30%; border-width: 4px; border-radius: 18px; }
+  .stage-phone-shot img { border-radius: 14px; }
+  .stage-chip { padding: 8px 12px; font-size: 0.78rem; }
+  .stage-chip-a { top: -10px; right: 4px; }
+  .stage-chip-b { bottom: 14px; }
+  .project-card-shot .showcase-visual { margin: -24px -24px 24px; }
+}

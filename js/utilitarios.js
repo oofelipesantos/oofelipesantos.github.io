@@ -62,13 +62,6 @@
     return p;
   }
 
-  function showText(text) {
-    const pre = document.createElement('pre');
-    pre.className = 'fs-tool-output';
-    pre.textContent = text;
-    return pre;
-  }
-
   function grid(rows, limit = 200) {
     const wrapper = document.createElement('div');
     wrapper.className = 'fs-tool-table';
@@ -274,7 +267,7 @@
     return { rows, sheetName: name, sheetCount: book.SheetNames.length };
   }
 
-  async function readSheet(file, textOnly = false) {
+  async function readSheet(file) {
     let rows;
     let note = '';
     if (/\.(csv|txt|tsv)$/i.test(file.name)) {
@@ -284,7 +277,7 @@
       if (extra > 0) throw Error('A linha ' + (extra + 1) + ' tem mais colunas que o cabeçalho. Confira o separador do CSV.');
       const parsers = Array.from({ length: width }, (_, c) => {
         const column = raw.slice(1).map((row) => row[c] ?? '');
-        return textOnly ? (value) => ({ t: 's', v: value }) : columnParser(column);
+        return columnParser(column);
       });
       rows = raw.map((row, index) => Array.from({ length: width }, (_, c) => {
         const value = row[c] ?? '';
@@ -295,7 +288,6 @@
       const book = await readWorkbook(file);
       rows = book.rows;
       if (book.sheetCount > 1) note = 'Foi lida a primeira aba: ' + book.sheetName + '.';
-      if (textOnly) rows = rows.map((row) => row.map((cell) => cell && { t: 's', v: display(cell) }));
     }
     if (rows.length < 2) throw Error('A planilha precisa de cabeçalho e dados.');
     const last = rows[0].reduce((position, cell, index) => (cell ? index : position), -1);
@@ -377,63 +369,6 @@
     if (a.empty || b.empty) out.append(paragraph('Linhas sem chave, não comparadas: ' + a.empty + ' na original e ' + b.empty + ' na nova.'));
     [before.note && 'Original: ' + before.note, after.note && 'Nova: ' + after.note].filter(Boolean).forEach((note) => out.append(paragraph(note)));
     if (rows.length > 1) save(csv(rows), 'diferencas.csv');
-  }
-
-  /* ── Excel para SQL ── */
-
-  const dialects = {
-    sqlserver: {
-      id: (name) => '[' + name.replace(/]/g, ']]') + ']',
-      text: (value) => "N'" + value.replace(/'/g, "''") + "'",
-      bool: (value) => (value ? '1' : '0'),
-      /* Formatos que o SQL Server lê igual em qualquer idioma de sessão. */
-      date: (d) => (d.H || d.M || d.S
-        ? "'" + d.y + '-' + pad(d.m) + '-' + pad(d.d) + 'T' + pad(d.H) + ':' + pad(d.M) + ':' + pad(d.S) + "'"
-        : "'" + d.y + pad(d.m) + pad(d.d) + "'")
-    },
-    mysql: {
-      id: (name) => '`' + name.replace(/`/g, '``') + '`',
-      text: (value) => "'" + value.replace(/\\/g, '\\\\').replace(/'/g, "''") + "'",
-      bool: (value) => (value ? '1' : '0')
-    },
-    postgresql: {
-      id: (name) => '"' + name.replace(/"/g, '""') + '"',
-      text: (value) => "'" + value.replace(/'/g, "''") + "'",
-      bool: (value) => (value ? 'TRUE' : 'FALSE')
-    }
-  };
-  const isoDate = (d) => "'" + d.y + '-' + pad(d.m) + '-' + pad(d.d)
-    + (d.H || d.M || d.S ? ' ' + pad(d.H) + ':' + pad(d.M) + ':' + pad(d.S) : '') + "'";
-
-  async function excelToSql() {
-    const table = $('table').value.trim();
-    if (!/^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)?$/.test(table)) throw Error('Informe o nome da tabela, como ESTOQUE ou dbo.ESTOQUE.');
-    const sheet = await readSheet(fileFrom('files'), $('textOnly').checked);
-    const dialect = dialects[$('dialect').value];
-    const literal = (cell) => {
-      if (!cell) return 'NULL';
-      if (cell.t === 'n') return cell.raw ?? String(cell.v);
-      if (cell.t === 'b') return dialect.bool(cell.v);
-      if (cell.t === 'd') return (dialect.date || isoDate)(cell.v);
-      return dialect.text(cell.v);
-    };
-    const head = 'INSERT INTO ' + table.split('.').map(dialect.id).join('.') + ' (' + sheet.headers.map(dialect.id).join(', ') + ') VALUES ';
-    const lines = sheet.rows.map((row) => head + '(' + sheet.headers.map((_, i) => literal(row[i])).join(', ') + ');');
-
-    const names = { n: 'Número', d: 'Data', b: 'Lógico', s: 'Texto' };
-    const types = [['Coluna', 'Gravada como', 'Exemplo no SQL']];
-    sheet.headers.forEach((header, i) => {
-      const cells = sheet.rows.map((row) => row[i]).filter(Boolean);
-      const kinds = [...new Set(cells.map((cell) => names[cell.t]))];
-      types.push([header, kinds.join(' e ') || 'Vazia', cells.length ? literal(cells[0]) : 'NULL']);
-    });
-
-    const preview = lines.slice(0, 50).join('\n') + (lines.length > 50 ? '\n-- mais ' + (lines.length - 50) + ' linhas no arquivo' : '');
-    out.replaceChildren(
-      paragraph(plural(lines.length, 'INSERT gerado.', 'INSERTs gerados.') + ' Confira como cada coluna foi entendida:', 'fs-tool-summary'),
-      ...grid(types), showText(preview));
-    if (sheet.note) out.append(paragraph(sheet.note));
-    save(new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }), table.replace('.', '_') + '.sql');
   }
 
   /* ── PDF ── */
@@ -753,8 +688,7 @@
     'dividir-pdf': splitPdf,
     'leitor-nfe': readInvoices,
     'validador-cnpj': validateCnpj,
-    'comparador-excel': compareSheets,
-    'excel-para-sql': excelToSql
+    'comparador-excel': compareSheets
   };
 
   window.FSTools = {
