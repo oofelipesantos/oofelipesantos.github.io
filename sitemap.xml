@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ofelipesantos.com.br/</loc></url>
+  <url><loc>https://ofelipesantos.com.br/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/servicos.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://ofelipesantos.com.br/projetos.html</loc></url>
   <url><loc>https://ofelipesantos.com.br/central-servicos-ti.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/servicos.html</loc></url>
   <url><loc>https://ofelipesantos.com.br/contato.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/privacidade.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/ferramentas.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/ferramenta-salario-liquido.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/ferramenta-ferias.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/ferramenta-decimo-terceiro.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/ferramenta-editor-pdf.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/ferramenta-leitor-nfe.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/ferramenta-comparador-excel.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/ferramenta-gerador-qrcode.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/ferramenta-excel-para-sql.html</loc></url>
-  <url><loc>https://ofelipesantos.com.br/ferramenta-conversor-imagens.html</loc></url>
+  <url><loc>https://ofelipesantos.com.br/ferramentas.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/gerar-danfe-xml.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/ferramenta-leitor-nfe.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/validador-cnpj-alfanumerico.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/ferramenta-comparador-excel.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/ferramenta-excel-para-sql.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/dividir-pdf-por-tamanho.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/juntar-pdf.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/ferramenta-gerador-qrcode.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/ferramenta-salario-liquido.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/ferramenta-ferias.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/ferramenta-decimo-terceiro.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/ferramenta-conversor-imagens.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ofelipesantos.com.br/privacidade.html</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

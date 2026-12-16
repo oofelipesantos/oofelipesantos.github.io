@@ -20,13 +20,27 @@ O principal estudo de caso é a **Central de Serviços de TI**, uma aplicação 
 - [Arquitetura](docs/central-servicos/arquitetura.md)
 - [Modelo de dados](docs/central-servicos/modelo-de-dados.md)
 
+## Ferramentas gratuitas
+
+Todas funcionam no navegador, sem cadastro e sem envio de arquivos a servidor:
+
+- **Notas fiscais:** DANFE em PDF pelo XML da NF-e e leitor de XML em lote com exportação para Excel;
+- **Cadastros:** validador de CNPJ numérico e alfanumérico;
+- **Planilhas:** comparador de planilhas e gerador de INSERT para SQL Server, MySQL e PostgreSQL;
+- **PDF:** juntar, escolher páginas e dividir por tamanho em MB;
+- **Outras:** QR Code, conversor de imagens e calculadoras CLT de 2026.
+
+A lógica fica em `js/utilitarios.js`, `js/danfe.js` e `js/calculadoras-2026.js`. Os arquivos em `assets/exemplos` têm dados fictícios. Para testar localmente, rode `python -m http.server` na pasta do projeto e abra `http://localhost:8000`.
+
+As tabelas de INSS e IRRF das calculadoras precisam ser revistas a cada virada de ano.
+
 ## Tecnologias em destaque
 
 HTML, CSS, JavaScript, Java, Android, Spring Boot, Spring Security, Spring Data JPA, Hibernate, SQL Server, SQLite, Flyway, Docker Compose, Power BI, JUnit, MockMvc e GitHub Actions.
 
 ## Mensuração
 
-O site possui eventos preparados para Google Analytics 4 e Microsoft Clarity, carregados somente após consentimento. Os identificadores públicos devem ser informados em `js/analytics-config.js`. Enquanto eles estiverem vazios, nenhum rastreador é carregado.
+O site, incluindo as ferramentas, possui eventos preparados para Google Analytics 4 e Microsoft Clarity, carregados somente após consentimento. Os identificadores públicos devem ser informados em `js/analytics-config.js`. Enquanto eles estiverem vazios, nenhum rastreador é carregado.
 
 ## Privacidade
 
