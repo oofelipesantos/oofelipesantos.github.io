@@ -25,6 +25,7 @@ O principal estudo de caso é a **Central de Serviços de TI**, uma aplicação 
 - [Sistemas sob medida](sistemas-sob-medida.html)
 - [Automação e integração](automacao-integracao-sistemas.html)
 - [Aplicativos Android](aplicativos-android-empresas.html)
+- [Relatórios Power BI](relatorios-power-bi.html)
 - [Criação de sites](criacao-de-sites.html)
 
 ## Ferramentas gratuitas
