@@ -29,6 +29,11 @@ window.addEventListener('scroll', () => topBtn?.classList.toggle('show', window.
 topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 // ── REVEAL ──
+document.querySelectorAll('.simple-process article, .proof-item, .evidence-card, main:not(.fs-tools) .fs-tool-card').forEach((el, i) => {
+  el.classList.add('fade-up');
+  el.style.transitionDelay = (i % 4) * 0.07 + 's';
+  el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
+});
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => {
@@ -41,6 +46,27 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 } else {
   document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+}
+
+// ── NÚMEROS ──
+const numbers = document.querySelectorAll('.evidence-numbers strong');
+if (numbers.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const counter = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      counter.unobserve(target);
+      const end = parseInt(target.textContent, 10);
+      const suffix = target.textContent.replace(/^\d+/, '');
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min(1, (now - start) / 1200);
+        target.textContent = Math.round(end * (1 - Math.pow(1 - progress, 3))) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  numbers.forEach((el) => counter.observe(el));
 }
 
 // ── MENU MOBILE ──
