@@ -17,6 +17,15 @@
     landing_page: window.location.pathname + window.location.search
   };
 
+  /* Guarda a origem do link divulgado só até a aba ser fechada, para acompanhar o contato. */
+  try {
+    if (campaign.utm_source) {
+      sessionStorage.setItem('fs-campaign', JSON.stringify(window.portfolioCampaign));
+    } else {
+      window.portfolioCampaign = JSON.parse(sessionStorage.getItem('fs-campaign')) || window.portfolioCampaign;
+    }
+  } catch (error) { /* origem opcional */ }
+
   function loadGoogleAnalytics() {
     if (!ga4Id || document.querySelector('script[data-portfolio-ga4]')) return;
     window.dataLayer = window.dataLayer || [];

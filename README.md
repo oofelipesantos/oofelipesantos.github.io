@@ -20,6 +20,13 @@ O principal estudo de caso é a **Central de Serviços de TI**, uma aplicação 
 - [Arquitetura](docs/central-servicos/arquitetura.md)
 - [Modelo de dados](docs/central-servicos/modelo-de-dados.md)
 
+## Páginas de serviço
+
+- [Sistemas sob medida](sistemas-sob-medida.html)
+- [Automação e integração](automacao-integracao-sistemas.html)
+- [Aplicativos Android](aplicativos-android-empresas.html)
+- [Criação de sites](criacao-de-sites.html)
+
 ## Ferramentas gratuitas
 
 Todas funcionam no navegador, sem cadastro e sem envio de arquivos a servidor:
