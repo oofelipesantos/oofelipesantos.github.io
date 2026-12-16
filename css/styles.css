@@ -658,3 +658,6 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
   .simple-process article { min-height: 180px; }
   .simple-process h3 { margin-top: 38px; }
 }
+
+/* Menu com a seção Ferramentas */
+@media(min-width:1021px) and (max-width:1220px){.topnav{gap:10px}.nav-link{padding-inline:8px}.nav-brand{min-width:180px}.nav-right{gap:6px}}
