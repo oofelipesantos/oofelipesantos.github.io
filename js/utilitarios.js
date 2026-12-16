@@ -719,63 +719,6 @@
     setStatus('CNPJ fictício adicionado, só para testes.');
   });
 
-  /* ── QR Code ── */
-
-  async function qrCode() {
-    let text = $('qrtext').value.trim();
-    if (!text) throw Error('Informe o texto ou link.');
-    /* Link com acento vai codificado, para ser lido por qualquer aplicativo. */
-    if (/^https?:\/\/\S+$/i.test(text)) {
-      try { text = new URL(text).href; } catch { throw Error('O link informado não é válido.'); }
-    }
-    await load('https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js', () => !!window.QRCode);
-    const holder = document.createElement('div');
-    new QRCode(holder, { text, width: 800, height: 800, correctLevel: QRCode.CorrectLevel.M });
-    const code = holder.querySelector('canvas');
-    if (!code) throw Error('Não foi possível gerar o QR Code neste navegador.');
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 1000;
-    const context = canvas.getContext('2d');
-    context.fillStyle = '#fff';
-    context.fillRect(0, 0, 1000, 1000);
-    context.drawImage(code, 100, 100);
-    canvas.className = 'fs-tool-preview fs-tool-qr';
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-    if (!blob) throw Error('Falha ao criar a imagem.');
-    out.replaceChildren(canvas, paragraph('Teste com a câmera do celular antes de imprimir.'));
-    save(blob, 'qrcode.png');
-  }
-
-  /* ── Conversor de imagens ── */
-
-  async function convertImage() {
-    const file = fileFrom('files');
-    const url = URL.createObjectURL(file);
-    const image = new Image();
-    try {
-      await new Promise((resolve, reject) => {
-        image.onload = resolve;
-        image.onerror = () => reject(Error('Formato não suportado pelo navegador.'));
-        image.src = url;
-      });
-      const scale = Math.min(1, 4096 / Math.max(image.naturalWidth, image.naturalHeight));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-      const context = canvas.getContext('2d');
-      const mime = $('format').value;
-      if (mime === 'image/jpeg') { context.fillStyle = '#fff'; context.fillRect(0, 0, canvas.width, canvas.height); }
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, +$('quality').value / 100));
-      if (!blob || blob.type !== mime) throw Error('Formato de saída não suportado.');
-      canvas.className = 'fs-tool-preview';
-      out.replaceChildren(canvas, paragraph(canvas.width + ' × ' + canvas.height + ' px · ' + fileSize(blob.size)));
-      save(blob, baseName(file.name) + '.' + { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[mime]);
-    } finally {
-      URL.revokeObjectURL(url);
-    }
-  }
-
   /* ── Arquivos de exemplo ── */
 
   document.querySelectorAll('[data-example]').forEach((button) => {
@@ -811,9 +754,7 @@
     'leitor-nfe': readInvoices,
     'validador-cnpj': validateCnpj,
     'comparador-excel': compareSheets,
-    'excel-para-sql': excelToSql,
-    'gerador-qrcode': qrCode,
-    'conversor-imagens': convertImage
+    'excel-para-sql': excelToSql
   };
 
   window.FSTools = {
