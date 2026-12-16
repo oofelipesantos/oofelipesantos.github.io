@@ -24,8 +24,7 @@
   <rect x="282" y="459" width="516" height="62" rx="10" class="row"/><text x="300" y="486" class="m">CHM-DEMO-002</text><text x="300" y="508" class="t">Acesso ao ambiente de homologação</text><text x="704" y="493" class="chip">TRIAGEM</text>
   <rect x="282" y="535" width="516" height="62" rx="10" class="row"/><text x="300" y="562" class="m">TSK-DEMO-003</text><text x="300" y="584" class="t">Revisar rotina de backup</text><text x="682" y="569" class="chip">EM EXECUÇÃO</text></g>
   <rect x="844" y="320" width="296" height="344" rx="16" class="card"/><text x="870" y="358" class="h">SLA e operação</text>
-  <text x="870" y="398" class="m">CALENDÁRIO COMERCIAL</text><text x="870" y="425" class="t">horários e feriados configuráveis</text>
-  <text x="870" y="474" class="m">PAUSAS CONTROLADAS</text><text x="870" y="501" class="t">espera e bloqueios rastreados</text>
-  <text x="870" y="550" class="m">AUDITORIA</text><text x="870" y="577" class="t">ações e mudanças relevantes</text>
-  <text x="870" y="626" class="m">VERSÃO 1.7.5</text>
+  <text x="870" y="412" class="m">CALENDÁRIO COMERCIAL</text><text x="870" y="439" class="t">horários e feriados configuráveis</text>
+  <text x="870" y="502" class="m">PAUSAS CONTROLADAS</text><text x="870" y="529" class="t">espera e bloqueios rastreados</text>
+  <text x="870" y="592" class="m">AUDITORIA</text><text x="870" y="619" class="t">ações e mudanças relevantes</text>
 </svg>

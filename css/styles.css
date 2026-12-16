@@ -752,11 +752,21 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 .contact-whats strong { font-size: 1rem; }
 .contact-channel-list > a.contact-whats > span { border-color: #0f7f45; background: #0f7f45; color: #fff; font-size: 1.3rem; }
 
-/* WhatsApp fixo */
-.whats-float { position: fixed; right: 24px; bottom: 24px; z-index: 650; min-height: 54px; display: inline-flex; align-items: center; gap: 10px; padding: 0 20px 0 17px; border-radius: 999px; background: #0f7f45; color: #fff; font-size: 0.95rem; font-weight: 800; box-shadow: 0 14px 34px rgba(8, 60, 33, 0.36); transition: transform var(--ease), background var(--ease); }
-.whats-float i { font-size: 1.65rem; }
-.whats-float:hover { transform: translateY(-3px); background: #0b6a39; }
-.top-btn { right: 29px; bottom: 92px; }
+/* Balões de contato */
+.contact-floats { position: fixed; right: 24px; bottom: 24px; z-index: 650; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.contact-float { min-height: 54px; display: flex; align-items: center; padding: 0 14px; border-radius: 999px; color: #fff; font-size: 0.95rem; font-weight: 800; transition: transform var(--ease), background var(--ease); }
+.contact-float i { width: 26px; font-size: 1.6rem; text-align: center; }
+.contact-float span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.28s ease, margin 0.28s ease; }
+.contact-float:hover span, .contact-float:focus-visible span { max-width: 120px; margin: 0 6px 0 10px; }
+@media (min-width: 1560px) { .contact-float span { max-width: 120px; margin: 0 6px 0 10px; } }
+.contact-float:hover { transform: translateY(-3px); }
+.form-float { background: var(--fill); box-shadow: 0 14px 34px rgba(23, 59, 167, 0.34); }
+.form-float i { font-size: 1.25rem; }
+.form-float:hover { background: var(--fill-hover); }
+.whats-float { background: #0f7f45; box-shadow: 0 14px 34px rgba(8, 60, 33, 0.36); }
+.whats-float:hover { background: #0b6a39; }
+.top-btn { right: 29px; bottom: 154px; }
+.contact-floats:not(:has(.form-float)) ~ .top-btn { bottom: 90px; }
 @media (max-width: 1020px) {
   .hero-stage { max-width: 680px; }
   .showcase-grid { grid-template-columns: repeat(2, 1fr); }
@@ -769,10 +779,9 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
   .showcase-visual { height: 320px; }
   .showcase-wide .showcase-visual, .data-shot { height: auto; }
   .showcase-copy, .showcase-wide .showcase-copy { padding: 22px; }
-  .whats-float { right: 16px; bottom: 16px; width: 56px; min-height: 56px; justify-content: center; padding: 0; }
-  .whats-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .whats-float i { font-size: 1.9rem; }
-  .top-btn { right: 22px; bottom: 84px; }
+  .contact-floats { right: 16px; bottom: 16px; }
+  .contact-float:hover span { max-width: 0; margin: 0; }
+  .top-btn.show { display: none; }
   footer { padding-bottom: 56px; }
 }
 @media (max-width: 520px) {

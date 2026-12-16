@@ -17,7 +17,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=11">
+  <link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 <body data-page="projetos">
   <header class="topnav">
@@ -53,7 +53,7 @@
         <a href="projetos.html" class="case-back mono"><i class="fas fa-arrow-left"></i> voltar para projetos</a>
         <div class="case-hero-grid">
           <div>
-            <div class="case-kicker mono"><span class="status-dot"></span> versão 1.7.5 entregue · sistema em produção</div>
+            <div class="case-kicker mono"><span class="status-dot"></span> sistema em produção · em evolução</div>
             <h1 class="case-title head">Central de<br><span>Serviços de TI</span></h1>
             <p class="case-lead">Uma aplicação Java/Spring para organizar chamados, tarefas, SLA e operação — do formulário inicial ao histórico auditável e à implantação no Windows.</p>
             <div class="case-actions">
@@ -135,7 +135,7 @@
           <h2 class="sh-title head">Modelo relacional com histórico</h2>
           <p class="sh-desc">O desenho mostra o núcleo. Catálogos e configurações foram omitidos para manter a leitura.</p>
         </div>
-        <figure class="case-visual fade-up"><img src="assets/central-servicos/modelo-dados.svg" alt="Modelo de dados simplificado com usuários, chamados, tarefas, apontamentos, comentários e anexos"><figcaption>Diagrama conceitual criado a partir das entidades e migrations da versão 1.7.5.</figcaption></figure>
+        <figure class="case-visual fade-up"><img src="assets/central-servicos/modelo-dados.svg" alt="Modelo de dados simplificado com usuários, chamados, tarefas, apontamentos, comentários e anexos"><figcaption>Diagrama conceitual criado a partir das entidades e migrations do sistema.</figcaption></figure>
       </div>
     </section>
 
@@ -162,13 +162,13 @@
         </div>
         <div class="evidence-grid">
           <article class="evidence-card fade-up"><strong>Java 21</strong><span>versão de compilação</span></article>
-          <article class="evidence-card fade-up delay-1"><strong>32</strong><span>migrations Flyway</span></article>
-          <article class="evidence-card fade-up delay-2"><strong>118</strong><span>métodos de teste encontrados</span></article>
+          <article class="evidence-card fade-up delay-1"><strong>+30</strong><span>migrations Flyway</span></article>
+          <article class="evidence-card fade-up delay-2"><strong>+100</strong><span>testes automatizados</span></article>
           <article class="evidence-card fade-up delay-3"><strong>CI</strong><span>assets e Maven verify</span></article>
         </div>
         <div class="case-copy case-copy-split fade-up">
           <p>Os testes cobrem regras de serviço e fluxos web com Spring Security, MockMvc e persistência. Entre os cenários estão chamados, contas, portal público, SLA, anexos, WIP, relatórios e artefatos de infraestrutura.</p>
-          <p>O número de testes é uma contagem verificável da versão analisada, não um percentual de cobertura. O pipeline padrão usa H2; o teste de integração com SQL Server existe em um fluxo separado e é um ponto de evolução.</p>
+          <p>O número de testes é uma contagem verificável no código, não um percentual de cobertura. O pipeline padrão usa H2; o teste de integração com SQL Server existe em um fluxo separado e é um ponto de evolução.</p>
         </div>
       </div>
     </section>
@@ -215,7 +215,7 @@
   </main>
 
   <div class="privacy-banner" id="privacyBanner" role="dialog" aria-labelledby="privacyTitle" aria-modal="false" hidden><div><strong id="privacyTitle">Medição com respeito à sua privacidade</strong><p>Com sua autorização, uso dados de navegação para entender quais conteúdos ajudam mais. Nenhum dado digitado no formulário é enviado às ferramentas de análise.</p><a href="privacidade.html">Ver política de privacidade</a></div><div class="privacy-actions"><button type="button" class="btn-ghost" data-consent="denied">Recusar</button><button type="button" class="btn-primary" data-consent="granted">Aceitar análise</button></div></div>
-  <a class="whats-float" href="https://wa.me/5541984084116?text=Ol%C3%A1%2C%20Felipe%21%20Vim%20atrav%C3%A9s%20do%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-track="whatsapp_float" aria-label="Chamar Felipe no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+  <div class="contact-floats"><a class="contact-float form-float" href="contato.html" data-track="form_float" aria-label="Abrir o formulário de contato"><i class="fas fa-envelope" aria-hidden="true"></i><span>Formulário</span></a><a class="contact-float whats-float" href="https://wa.me/5541984084116?text=Ol%C3%A1%2C%20Felipe%21%20Vim%20atrav%C3%A9s%20do%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-track="whatsapp_float" aria-label="Chamar Felipe no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a></div>
 <button type="button" id="topBtn" class="top-btn" title="Voltar ao topo" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
   <script src="js/analytics-config.js?v=1"></script>
   <script src="js/analytics.js?v=2" defer></script>

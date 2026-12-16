@@ -4,7 +4,7 @@
 
 Solicitações de TI perdem contexto quando ficam espalhadas entre conversas, mensagens e controles paralelos. A equipe precisa saber o que entrou, quem está atendendo, qual é o próximo passo, quando o prazo vence e o que aconteceu antes de uma mudança de status.
 
-A Central de Serviços de TI foi desenvolvida para transformar esse fluxo em um processo rastreável. A versão 1.7.5 está em produção e possui usuários reais. Por confidencialidade, o estudo não informa a empresa, a quantidade de usuários, o volume de chamados ou dados operacionais.
+A Central de Serviços de TI foi desenvolvida para transformar esse fluxo em um processo rastreável. O sistema está em produção, possui usuários reais e continua evoluindo. Por confidencialidade, o estudo não informa a empresa, a quantidade de usuários, o volume de chamados ou dados operacionais.
 
 ## Problema
 
@@ -44,7 +44,7 @@ Arquivos recebem nome aleatório, são organizados fora dos assets públicos e s
 
 ### Banco evoluído por migrations
 
-O Flyway registra a evolução do esquema. As 32 migrations da versão analisada mostram o crescimento do sistema: tabelas básicas, segurança, chamados, tarefas, anexos, auditoria, SLA, portal público, quadros de projeto, retenção e preferências.
+O Flyway registra a evolução do esquema. As mais de 30 migrations mostram o crescimento do sistema: tabelas básicas, segurança, chamados, tarefas, anexos, auditoria, SLA, portal público, quadros de projeto, retenção e preferências.
 
 ## Operação
 
