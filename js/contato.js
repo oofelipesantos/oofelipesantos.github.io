@@ -84,7 +84,7 @@ contactForm?.addEventListener('submit', async (event) => {
   } catch (error) {
     await showMessage({
       title: 'Não foi possível enviar',
-      text: 'Tente novamente em alguns minutos ou use o LinkedIn como canal alternativo.',
+      text: 'Tente novamente em alguns minutos ou me chame no WhatsApp: (41) 98408-4116.',
       icon: 'error'
     });
   } finally {

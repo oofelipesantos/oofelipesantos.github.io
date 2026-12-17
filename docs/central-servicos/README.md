@@ -1,6 +1,6 @@
 # Central de Serviços de TI
 
-> Estudo de caso de uma aplicação web em produção. Versão analisada: 1.7.5.
+> Estudo de caso de uma aplicação web em produção.
 
 A Central de Serviços de TI organiza o ciclo de atendimento entre solicitantes e a equipe técnica: entrada da demanda, triagem, execução, comunicação, controle de prazo, encerramento e auditoria. O projeto nasceu de uma necessidade operacional real e hoje possui usuários reais.
 
@@ -22,7 +22,7 @@ Este material não publica a base de produção nem apresenta métricas que não
 |---|---|
 | Aplicação | Java 21, Spring Boot 4.1, Spring MVC, validação e Thymeleaf |
 | Segurança | Spring Security, BCrypt, CSRF, controle por perfil e autorização na camada de serviço |
-| Persistência | Spring Data JPA, Hibernate, SQL Server e 32 migrations Flyway |
+| Persistência | Spring Data JPA, Hibernate, SQL Server e mais de 30 migrations Flyway |
 | Operação | Docker Compose, redes separadas, Apache como proxy, volumes persistentes e health checks |
 | Qualidade | JUnit, MockMvc, Mockito, H2 e pipeline no GitHub Actions |
 | Distribuição | Maven Wrapper, PowerShell e instalador Windows com NSIS |
@@ -37,7 +37,7 @@ Este material não publica a base de produção nem apresenta métricas que não
 
 ## Qualidade verificada
 
-Na auditoria da versão 1.7.5 foram encontrados 26 arquivos Java na área de testes e 118 métodos anotados com `@Test`. O fluxo equivalente ao CI — compilação dos assets e `mvn clean verify` — terminou com 118 testes executados, nenhuma falha ou erro e um smoke test de SQL Server ignorado por depender do ambiente específico.
+Na auditoria do código foram encontrados 26 arquivos Java na área de testes e 118 métodos anotados com `@Test`. O fluxo equivalente ao CI — compilação dos assets e `mvn clean verify` — terminou com 118 testes executados, nenhuma falha ou erro e um smoke test de SQL Server ignorado por depender do ambiente específico.
 
 Isso demonstra uma base de testes relevante, mas não equivale a afirmar cobertura percentual: o projeto ainda não gera relatório JaCoCo no pipeline. Os testes padrão usam H2 em modo de compatibilidade; a validação real no SQL Server existe como fluxo separado e deve ser fortalecida no CI.
 

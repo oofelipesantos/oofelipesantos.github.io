@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Estudo de caso de um sistema de chamados em produção, com Java 21, Spring Boot, SQL Server, SLA, segurança, testes e implantação local.">
+  <meta name="description" content="Como desenvolvi um sistema de chamados de TI em uso: Java, Spring Boot e SQL Server, com SLA, tarefas, auditoria, segurança, testes e instalação local.">
   <meta name="theme-color" content="#111a31">
-  <title>Central de Serviços de TI · Estudo de caso</title>
+  <title>Sistema de chamados de TI em Java: estudo de caso | Felipe Santos</title>
   <link rel="canonical" href="https://ofelipesantos.com.br/central-servicos-ti.html">
   <meta property="og:title" content="Central de Serviços de TI · Estudo de caso">
   <meta property="og:description" content="Java 21, Spring Boot, SQL Server, segurança, SLA, testes e implantação.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ofelipesantos.com.br/central-servicos-ti.html">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="https://ofelipesantos.com.br/assets/social/felipe-santos-sistemas-sob-medida.jpg">
+  <meta property="og:image" content="https://ofelipesantos.com.br/assets/social/felipe-santos-sistemas-sob-medida.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=8">
-</head>
+  <link rel="stylesheet" href="css/styles.css?v=15">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Central de Serviços de TI: estudo de caso de um sistema de chamados", "url": "https://ofelipesantos.com.br/central-servicos-ti.html", "inLanguage": "pt-BR", "image": "https://ofelipesantos.com.br/assets/social/felipe-santos-sistemas-sob-medida.jpg", "author": {"@type": "Person", "@id": "https://ofelipesantos.com.br/#felipe-santos", "name": "Felipe Santos", "url": "https://ofelipesantos.com.br/"}, "about": ["Sistema de chamados", "Help desk", "Java", "Spring Boot", "SQL Server"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://ofelipesantos.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://ofelipesantos.com.br/projetos.html"}, {"@type": "ListItem", "position": 3, "name": "Central de Serviços de TI", "item": "https://ofelipesantos.com.br/central-servicos-ti.html"}]}]}</script></head>
 <body data-page="projetos">
   <header class="topnav">
-    <a href="index.html" class="nav-brand"><span class="brand-mark mono">FS<span>.</span></span><span class="brand-copy">Felipe Santos<small>Sites · Sistemas · Automações</small></span></a>
+    <a href="./" class="nav-brand"><span class="brand-mark mono">FS<span>.</span></span><span class="brand-copy">Felipe Santos<small>Sites · Sistemas · Automações</small></span></a>
     <nav aria-label="Navegação principal"><ul class="nav-menu">
-      <li><a href="index.html" class="nav-link" data-page="home">Início</a></li>
+      <li><a href="./" class="nav-link" data-page="home">Início</a></li>
       <li><a href="servicos.html" class="nav-link" data-page="servicos">Soluções</a></li>
       <li><a href="projetos.html" class="nav-link" data-page="projetos">Projetos</a></li>
       <li><a href="ferramentas.html" class="nav-link" data-page="ferramentas">Ferramentas</a></li><li><a href="contato.html" class="nav-link" data-page="contato">Contato</a></li>
@@ -39,7 +39,7 @@
   <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel">
     <div class="mobile-nav-header"><span class="brand-mark mono">FS<span>.</span></span><button type="button" class="close-mobile-nav" id="closeMobileNav" aria-label="Fechar menu">&times;</button></div>
     <ul class="mobile-nav-menu">
-      <li><a href="index.html" class="mobile-nav-link" data-page="home">Início</a></li>
+      <li><a href="./" class="mobile-nav-link" data-page="home">Início</a></li>
       <li><a href="servicos.html" class="mobile-nav-link" data-page="servicos">Soluções</a></li>
       <li><a href="projetos.html" class="mobile-nav-link" data-page="projetos">Projetos</a></li>
       <li><a href="ferramentas.html" class="mobile-nav-link" data-page="ferramentas">Ferramentas</a></li><li><a href="contato.html" class="mobile-nav-link" data-page="contato">Contato</a></li>
@@ -53,8 +53,8 @@
         <a href="projetos.html" class="case-back mono"><i class="fas fa-arrow-left"></i> voltar para projetos</a>
         <div class="case-hero-grid">
           <div>
-            <div class="case-kicker mono"><span class="status-dot"></span> versão 1.7.5 entregue · sistema em produção</div>
-            <h1 class="case-title head">Central de<br><span>Serviços de TI</span></h1>
+            <div class="case-kicker mono"><span class="status-dot"></span> sistema em produção · em evolução</div>
+            <h1 class="case-title head">Central de <br><span>Serviços de TI</span></h1>
             <p class="case-lead">Uma aplicação Java/Spring para organizar chamados, tarefas, SLA e operação — do formulário inicial ao histórico auditável e à implantação no Windows.</p>
             <div class="case-actions">
               <a href="#decisoes" class="btn-primary">Ver decisões técnicas <i class="fas fa-arrow-down"></i></a>
@@ -135,7 +135,7 @@
           <h2 class="sh-title head">Modelo relacional com histórico</h2>
           <p class="sh-desc">O desenho mostra o núcleo. Catálogos e configurações foram omitidos para manter a leitura.</p>
         </div>
-        <figure class="case-visual fade-up"><img src="assets/central-servicos/modelo-dados.svg" alt="Modelo de dados simplificado com usuários, chamados, tarefas, apontamentos, comentários e anexos"><figcaption>Diagrama conceitual criado a partir das entidades e migrations da versão 1.7.5.</figcaption></figure>
+        <figure class="case-visual fade-up"><img src="assets/central-servicos/modelo-dados.svg" alt="Modelo de dados simplificado com usuários, chamados, tarefas, apontamentos, comentários e anexos"><figcaption>Diagrama conceitual criado a partir das entidades e migrations do sistema.</figcaption></figure>
       </div>
     </section>
 
@@ -147,9 +147,9 @@
           <p class="sh-desc">Sem capturas da produção, nomes reais, contatos, protocolos ou métricas operacionais.</p>
         </div>
         <div class="case-gallery">
-          <figure class="case-shot fade-up"><img src="assets/central-servicos/demo-dashboard.svg" alt="Dashboard fictício da Empresa Demonstração"><figcaption>Resumo operacional sem números de produção.</figcaption></figure>
-          <figure class="case-shot fade-up"><img src="assets/central-servicos/demo-chamado.svg" alt="Chamado fictício da Empresa Demonstração"><figcaption>Separação entre mensagem pública, nota interna e auditoria.</figcaption></figure>
-          <figure class="case-shot fade-up"><img src="assets/central-servicos/demo-kanban.svg" alt="Kanban fictício da Empresa Demonstração"><figcaption>Tarefas de demonstração organizadas em um quadro de projeto.</figcaption></figure>
+          <figure class="case-shot fade-up"><img src="assets/central-servicos/demo-dashboard.svg?v=2" alt="Dashboard fictício da Empresa Demonstração"><figcaption>Resumo operacional sem números de produção.</figcaption></figure>
+          <figure class="case-shot fade-up"><img src="assets/central-servicos/demo-chamado.svg?v=2" alt="Chamado fictício da Empresa Demonstração"><figcaption>Separação entre mensagem pública, nota interna e auditoria.</figcaption></figure>
+          <figure class="case-shot fade-up"><img src="assets/central-servicos/demo-kanban.svg?v=2" alt="Kanban fictício da Empresa Demonstração"><figcaption>Tarefas de demonstração organizadas em um quadro de projeto.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -162,13 +162,13 @@
         </div>
         <div class="evidence-grid">
           <article class="evidence-card fade-up"><strong>Java 21</strong><span>versão de compilação</span></article>
-          <article class="evidence-card fade-up delay-1"><strong>32</strong><span>migrations Flyway</span></article>
-          <article class="evidence-card fade-up delay-2"><strong>118</strong><span>métodos de teste encontrados</span></article>
+          <article class="evidence-card fade-up delay-1"><strong>+30</strong><span>migrations Flyway</span></article>
+          <article class="evidence-card fade-up delay-2"><strong>+100</strong><span>testes automatizados</span></article>
           <article class="evidence-card fade-up delay-3"><strong>CI</strong><span>assets e Maven verify</span></article>
         </div>
         <div class="case-copy case-copy-split fade-up">
           <p>Os testes cobrem regras de serviço e fluxos web com Spring Security, MockMvc e persistência. Entre os cenários estão chamados, contas, portal público, SLA, anexos, WIP, relatórios e artefatos de infraestrutura.</p>
-          <p>O número de testes é uma contagem verificável da versão analisada, não um percentual de cobertura. O pipeline padrão usa H2; o teste de integração com SQL Server existe em um fluxo separado e é um ponto de evolução.</p>
+          <p>O número de testes é uma contagem verificável no código, não um percentual de cobertura. O pipeline padrão usa H2; o teste de integração com SQL Server existe em um fluxo separado e é um ponto de evolução.</p>
         </div>
       </div>
     </section>
@@ -205,19 +205,20 @@
         <div class="case-final-card fade-up">
           <span class="mono">CONTATO</span>
           <h2 class="head">Seu processo pode ser o próximo projeto.</h2>
-          <p>Se a sua empresa também precisa organizar um fluxo, preservar histórico ou reduzir controles manuais, conte como o processo funciona hoje.</p>
-          <div class="case-actions"><a href="contato.html?servico=sistema" class="btn-primary" data-track="contact_case_study">Falar sobre um sistema</a></div>
+          <p>Se a sua empresa também precisa organizar um fluxo, preservar histórico ou reduzir controles manuais, conte como o processo funciona hoje. Veja também <a class="inline-link" href="sistemas-sob-medida.html">como faço sistemas sob medida</a>.</p>
+          <div class="case-actions"><a href="https://wa.me/5541984084116?text=Ol%C3%A1%2C%20Felipe%21%20Vim%20atrav%C3%A9s%20do%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20sistema%20sob%20medida." target="_blank" rel="noopener" class="btn-primary" data-track="whatsapp_case_study"><i class="fab fa-whatsapp" aria-hidden="true"></i> Falar sobre um sistema</a></div>
         </div>
       </div>
     </section>
 
-    <footer><div class="footer-inner"><div><div class="footer-brand mono">FS.</div><p>Sites, sistemas e automações para problemas reais.</p></div><div class="footer-links"><a href="index.html">Início</a><a href="servicos.html">Soluções</a><a href="projetos.html">Projetos</a><a href="ferramentas.html">Ferramentas</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><button type="button" class="footer-privacy-button" data-privacy-settings>Preferências</button></div><div class="footer-socials"><a href="https://github.com/oofelipesantos" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="https://www.linkedin.com/in/oofelipesantos/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div><p class="footer-copy mono">© 2026 Felipe Santos · Curitiba, PR</p></div></footer>
+    <footer><div class="footer-inner"><div><div class="footer-brand mono">FS.</div><p>Sites, sistemas e automações para problemas reais.</p></div><div class="footer-links"><a href="./">Início</a><a href="servicos.html">Soluções</a><a href="projetos.html">Projetos</a><a href="ferramentas.html">Ferramentas</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><button type="button" class="footer-privacy-button" data-privacy-settings>Preferências</button></div><div class="footer-socials"><a href="https://github.com/oofelipesantos" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="https://www.linkedin.com/in/oofelipesantos/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div><div class="footer-services"><strong>Serviços</strong><a href="sistemas-sob-medida.html">Sistemas sob medida</a><a href="automacao-integracao-sistemas.html">Automação e integração</a><a href="aplicativos-android-empresas.html">Aplicativos Android</a><a href="relatorios-power-bi.html">Relatórios Power BI</a><a href="criacao-de-sites.html">Criação de sites</a></div><p class="footer-copy mono">© 2026 Felipe Santos · Curitiba, PR</p></div></footer>
   </main>
 
   <div class="privacy-banner" id="privacyBanner" role="dialog" aria-labelledby="privacyTitle" aria-modal="false" hidden><div><strong id="privacyTitle">Medição com respeito à sua privacidade</strong><p>Com sua autorização, uso dados de navegação para entender quais conteúdos ajudam mais. Nenhum dado digitado no formulário é enviado às ferramentas de análise.</p><a href="privacidade.html">Ver política de privacidade</a></div><div class="privacy-actions"><button type="button" class="btn-ghost" data-consent="denied">Recusar</button><button type="button" class="btn-primary" data-consent="granted">Aceitar análise</button></div></div>
-  <button type="button" id="topBtn" class="top-btn" title="Voltar ao topo" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
+  <div class="contact-floats"><a class="contact-float form-float" href="contato.html" data-track="form_float" aria-label="Abrir o formulário de contato"><i class="fas fa-envelope" aria-hidden="true"></i><span>Formulário</span></a><a class="contact-float whats-float" href="https://wa.me/5541984084116?text=Ol%C3%A1%2C%20Felipe%21%20Vim%20atrav%C3%A9s%20do%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-track="whatsapp_float" aria-label="Chamar Felipe no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a></div>
+<button type="button" id="topBtn" class="top-btn" title="Voltar ao topo" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
   <script src="js/analytics-config.js?v=1"></script>
   <script src="js/analytics.js?v=2" defer></script>
-  <script src="js/script.js?v=6" defer></script>
+  <script src="js/script.js?v=7" defer></script>
 </body>
 </html>

@@ -62,13 +62,6 @@
     return p;
   }
 
-  function showText(text) {
-    const pre = document.createElement('pre');
-    pre.className = 'fs-tool-output';
-    pre.textContent = text;
-    return pre;
-  }
-
   function grid(rows, limit = 200) {
     const wrapper = document.createElement('div');
     wrapper.className = 'fs-tool-table';
@@ -274,7 +267,7 @@
     return { rows, sheetName: name, sheetCount: book.SheetNames.length };
   }
 
-  async function readSheet(file, textOnly = false) {
+  async function readSheet(file) {
     let rows;
     let note = '';
     if (/\.(csv|txt|tsv)$/i.test(file.name)) {
@@ -284,7 +277,7 @@
       if (extra > 0) throw Error('A linha ' + (extra + 1) + ' tem mais colunas que o cabeçalho. Confira o separador do CSV.');
       const parsers = Array.from({ length: width }, (_, c) => {
         const column = raw.slice(1).map((row) => row[c] ?? '');
-        return textOnly ? (value) => ({ t: 's', v: value }) : columnParser(column);
+        return columnParser(column);
       });
       rows = raw.map((row, index) => Array.from({ length: width }, (_, c) => {
         const value = row[c] ?? '';
@@ -295,7 +288,6 @@
       const book = await readWorkbook(file);
       rows = book.rows;
       if (book.sheetCount > 1) note = 'Foi lida a primeira aba: ' + book.sheetName + '.';
-      if (textOnly) rows = rows.map((row) => row.map((cell) => cell && { t: 's', v: display(cell) }));
     }
     if (rows.length < 2) throw Error('A planilha precisa de cabeçalho e dados.');
     const last = rows[0].reduce((position, cell, index) => (cell ? index : position), -1);
@@ -377,63 +369,6 @@
     if (a.empty || b.empty) out.append(paragraph('Linhas sem chave, não comparadas: ' + a.empty + ' na original e ' + b.empty + ' na nova.'));
     [before.note && 'Original: ' + before.note, after.note && 'Nova: ' + after.note].filter(Boolean).forEach((note) => out.append(paragraph(note)));
     if (rows.length > 1) save(csv(rows), 'diferencas.csv');
-  }
-
-  /* ── Excel para SQL ── */
-
-  const dialects = {
-    sqlserver: {
-      id: (name) => '[' + name.replace(/]/g, ']]') + ']',
-      text: (value) => "N'" + value.replace(/'/g, "''") + "'",
-      bool: (value) => (value ? '1' : '0'),
-      /* Formatos que o SQL Server lê igual em qualquer idioma de sessão. */
-      date: (d) => (d.H || d.M || d.S
-        ? "'" + d.y + '-' + pad(d.m) + '-' + pad(d.d) + 'T' + pad(d.H) + ':' + pad(d.M) + ':' + pad(d.S) + "'"
-        : "'" + d.y + pad(d.m) + pad(d.d) + "'")
-    },
-    mysql: {
-      id: (name) => '`' + name.replace(/`/g, '``') + '`',
-      text: (value) => "'" + value.replace(/\\/g, '\\\\').replace(/'/g, "''") + "'",
-      bool: (value) => (value ? '1' : '0')
-    },
-    postgresql: {
-      id: (name) => '"' + name.replace(/"/g, '""') + '"',
-      text: (value) => "'" + value.replace(/'/g, "''") + "'",
-      bool: (value) => (value ? 'TRUE' : 'FALSE')
-    }
-  };
-  const isoDate = (d) => "'" + d.y + '-' + pad(d.m) + '-' + pad(d.d)
-    + (d.H || d.M || d.S ? ' ' + pad(d.H) + ':' + pad(d.M) + ':' + pad(d.S) : '') + "'";
-
-  async function excelToSql() {
-    const table = $('table').value.trim();
-    if (!/^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)?$/.test(table)) throw Error('Informe o nome da tabela, como ESTOQUE ou dbo.ESTOQUE.');
-    const sheet = await readSheet(fileFrom('files'), $('textOnly').checked);
-    const dialect = dialects[$('dialect').value];
-    const literal = (cell) => {
-      if (!cell) return 'NULL';
-      if (cell.t === 'n') return cell.raw ?? String(cell.v);
-      if (cell.t === 'b') return dialect.bool(cell.v);
-      if (cell.t === 'd') return (dialect.date || isoDate)(cell.v);
-      return dialect.text(cell.v);
-    };
-    const head = 'INSERT INTO ' + table.split('.').map(dialect.id).join('.') + ' (' + sheet.headers.map(dialect.id).join(', ') + ') VALUES ';
-    const lines = sheet.rows.map((row) => head + '(' + sheet.headers.map((_, i) => literal(row[i])).join(', ') + ');');
-
-    const names = { n: 'Número', d: 'Data', b: 'Lógico', s: 'Texto' };
-    const types = [['Coluna', 'Gravada como', 'Exemplo no SQL']];
-    sheet.headers.forEach((header, i) => {
-      const cells = sheet.rows.map((row) => row[i]).filter(Boolean);
-      const kinds = [...new Set(cells.map((cell) => names[cell.t]))];
-      types.push([header, kinds.join(' e ') || 'Vazia', cells.length ? literal(cells[0]) : 'NULL']);
-    });
-
-    const preview = lines.slice(0, 50).join('\n') + (lines.length > 50 ? '\n-- mais ' + (lines.length - 50) + ' linhas no arquivo' : '');
-    out.replaceChildren(
-      paragraph(plural(lines.length, 'INSERT gerado.', 'INSERTs gerados.') + ' Confira como cada coluna foi entendida:', 'fs-tool-summary'),
-      ...grid(types), showText(preview));
-    if (sheet.note) out.append(paragraph(sheet.note));
-    save(new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }), table.replace('.', '_') + '.sql');
   }
 
   /* ── PDF ── */
@@ -719,63 +654,6 @@
     setStatus('CNPJ fictício adicionado, só para testes.');
   });
 
-  /* ── QR Code ── */
-
-  async function qrCode() {
-    let text = $('qrtext').value.trim();
-    if (!text) throw Error('Informe o texto ou link.');
-    /* Link com acento vai codificado, para ser lido por qualquer aplicativo. */
-    if (/^https?:\/\/\S+$/i.test(text)) {
-      try { text = new URL(text).href; } catch { throw Error('O link informado não é válido.'); }
-    }
-    await load('https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js', () => !!window.QRCode);
-    const holder = document.createElement('div');
-    new QRCode(holder, { text, width: 800, height: 800, correctLevel: QRCode.CorrectLevel.M });
-    const code = holder.querySelector('canvas');
-    if (!code) throw Error('Não foi possível gerar o QR Code neste navegador.');
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 1000;
-    const context = canvas.getContext('2d');
-    context.fillStyle = '#fff';
-    context.fillRect(0, 0, 1000, 1000);
-    context.drawImage(code, 100, 100);
-    canvas.className = 'fs-tool-preview fs-tool-qr';
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-    if (!blob) throw Error('Falha ao criar a imagem.');
-    out.replaceChildren(canvas, paragraph('Teste com a câmera do celular antes de imprimir.'));
-    save(blob, 'qrcode.png');
-  }
-
-  /* ── Conversor de imagens ── */
-
-  async function convertImage() {
-    const file = fileFrom('files');
-    const url = URL.createObjectURL(file);
-    const image = new Image();
-    try {
-      await new Promise((resolve, reject) => {
-        image.onload = resolve;
-        image.onerror = () => reject(Error('Formato não suportado pelo navegador.'));
-        image.src = url;
-      });
-      const scale = Math.min(1, 4096 / Math.max(image.naturalWidth, image.naturalHeight));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-      const context = canvas.getContext('2d');
-      const mime = $('format').value;
-      if (mime === 'image/jpeg') { context.fillStyle = '#fff'; context.fillRect(0, 0, canvas.width, canvas.height); }
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, +$('quality').value / 100));
-      if (!blob || blob.type !== mime) throw Error('Formato de saída não suportado.');
-      canvas.className = 'fs-tool-preview';
-      out.replaceChildren(canvas, paragraph(canvas.width + ' × ' + canvas.height + ' px · ' + fileSize(blob.size)));
-      save(blob, baseName(file.name) + '.' + { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[mime]);
-    } finally {
-      URL.revokeObjectURL(url);
-    }
-  }
-
   /* ── Arquivos de exemplo ── */
 
   document.querySelectorAll('[data-example]').forEach((button) => {
@@ -810,10 +688,7 @@
     'dividir-pdf': splitPdf,
     'leitor-nfe': readInvoices,
     'validador-cnpj': validateCnpj,
-    'comparador-excel': compareSheets,
-    'excel-para-sql': excelToSql,
-    'gerador-qrcode': qrCode,
-    'conversor-imagens': convertImage
+    'comparador-excel': compareSheets
   };
 
   window.FSTools = {
